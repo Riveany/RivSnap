@@ -26,6 +26,7 @@
     "url": "https://github.com/Riveany/rivsnap/issues"
   },
   "homepage": "https://github.com/Riveany/rivsnap#readme",
+  "icon": "icon.png",
   "main": "./out/extension.js",
   "contributes": {
     "commands": [

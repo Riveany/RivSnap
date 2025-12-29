@@ -5,10 +5,10 @@ import { SnapWebviewPanel } from './webview';
  * Extension activation
  */
 export function activate(context: vscode.ExtensionContext) {
-    console.log('AdaSnapCode extension is now active!');
+    console.log('RivSnap extension is now active!');
 
     // Register snap command
-    const snapCommand = vscode.commands.registerCommand('adasnapcode.snap', async () => {
+    const snapCommand = vscode.commands.registerCommand('rivsnap.snap', async () => {
         try {
             const editor = vscode.window.activeTextEditor;
             
@@ -30,14 +30,14 @@ export function activate(context: vscode.ExtensionContext) {
             const languageId = editor.document.languageId;
             
             // Get file name
-            const fileName = editor.document.fileName.split(/[\\/]/).pop() || 'Untitled';
+            const fileName = editor.document.fileName.split(/[\\/]/).pop() || 'untitled';
             
             // Get line numbers
             const startLine = selection.start.line + 1;
             const endLine = selection.end.line + 1;
 
             // Get configuration
-            const config = vscode.workspace.getConfiguration('adasnapcode');
+            const config = vscode.workspace.getConfiguration('rivsnap');
             
             const codeData = {
                 code: selectedText,
