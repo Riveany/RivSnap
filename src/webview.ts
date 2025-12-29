@@ -164,13 +164,16 @@ export class SnapWebviewPanel {
     }
 
     private _getHtmlForWebview(webview: vscode.Webview, codeData: CodeData) {
-        // Escape code for HTML
+        // Escape code for HTML display
         const escapedCode = codeData.code
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#039;');
+
+        // Escape code for JSON (prevent </script> injection)
+        const safeJsonCode = JSON.stringify(codeData.code).replace(/<\//g, '<\\/');
 
         return `<!DOCTYPE html>
 <html lang="en">
@@ -304,6 +307,7 @@ export class SnapWebviewPanel {
             background: ${codeData.backgroundColor};
             border-radius: 12px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 95vw;
         }
 
         .code-container {
@@ -311,6 +315,8 @@ export class SnapWebviewPanel {
             border-radius: ${codeData.borderRadius}px;
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 90vw;
+            width: 100%;
         }
 
         .code-header {
@@ -342,6 +348,26 @@ export class SnapWebviewPanel {
         .code-content {
             padding: 20px;
             overflow-x: auto;
+            overflow-y: visible;
+            max-width: 100%;
+        }
+
+        .code-content::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .code-content::-webkit-scrollbar-track {
+            background: #2d2d2d;
+            border-radius: 4px;
+        }
+
+        .code-content::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+
+        .code-content::-webkit-scrollbar-thumb:hover {
+            background: #666;
         }
 
         pre {
@@ -349,10 +375,17 @@ export class SnapWebviewPanel {
             font-family: ${codeData.fontFamily};
             font-size: ${codeData.fontSize}px;
             line-height: 1.6;
+            white-space: pre;
+            word-wrap: normal;
+            overflow-wrap: normal;
         }
 
         code {
             font-family: inherit;
+            white-space: pre;
+            display: block;
+            width: max-content;
+            min-width: 100%;
         }
 
         .line-numbers {
@@ -374,6 +407,8 @@ export class SnapWebviewPanel {
         .code-lines {
             display: inline-block;
             vertical-align: top;
+            white-space: pre;
+            min-width: 0;
         }
 
         #status {
@@ -532,15 +567,15 @@ export class SnapWebviewPanel {
         <div id="status"></div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"><\/script>
     <script>
         const vscode = acquireVsCodeApi();
-        
+
         // Code data
         const codeData = {
-            code: ${JSON.stringify(codeData.code)},
-            language: '${codeData.language}',
-            fileName: '${codeData.fileName}',
+            code: ${safeJsonCode},
+            language: ${JSON.stringify(codeData.language)},
+            fileName: ${JSON.stringify(codeData.fileName)},
             startLine: ${codeData.startLine},
             endLine: ${codeData.endLine}
         };
@@ -557,28 +592,46 @@ export class SnapWebviewPanel {
             // For PHP templates (PHP + HTML), use auto-detection
             if (language === 'php-template') {
                 try {
-                    return hljs.highlightAuto(code, ['php', 'html', 'javascript', 'css']).value;
+                    const result = hljs.highlightAuto(code, ['php', 'html', 'javascript', 'css']);
+                    return result.value || code;
                 } catch (e) {
-                    console.error('Auto-detection failed, falling back to php:', e);
-                    return hljs.highlight(code, { language: 'php' }).value;
+                    console.error('Auto-detection failed:', e);
+                    try {
+                        return hljs.highlight(code, { language: 'php' }).value || code;
+                    } catch (e2) {
+                        return code; // Return plain code if all fails
+                    }
                 }
             }
 
             // For HTML, also check for embedded scripts/styles
             if (language === 'html') {
                 try {
-                    return hljs.highlightAuto(code, ['html', 'javascript', 'css', 'php']).value;
+                    const result = hljs.highlightAuto(code, ['html', 'javascript', 'css', 'php']);
+                    return result.value || code;
                 } catch (e) {
-                    return hljs.highlight(code, { language: 'html' }).value;
+                    console.error('HTML highlighting failed:', e);
+                    try {
+                        return hljs.highlight(code, { language: 'html' }).value || code;
+                    } catch (e2) {
+                        return code;
+                    }
                 }
             }
 
             // For other languages, use specific language highlighting
             try {
-                return hljs.highlight(code, { language: language }).value;
+                const result = hljs.highlight(code, { language: language });
+                return result.value || code;
             } catch (e) {
-                console.error(\`Failed to highlight with language '\${language}', using auto-detection:\`, e);
-                return hljs.highlightAuto(code).value;
+                console.error(\`Language '\${language}' failed, trying auto-detection:\`, e);
+                try {
+                    const result = hljs.highlightAuto(code);
+                    return result.value || code;
+                } catch (e2) {
+                    console.error('All highlighting methods failed:', e2);
+                    return code; // Return plain code as last resort
+                }
             }
         }
 
@@ -777,7 +830,7 @@ export class SnapWebviewPanel {
 
         // Initialize on load
         window.addEventListener('load', init);
-    </script>
+    <\/script>
 </body>
 </html>`;
     }

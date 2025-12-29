@@ -5,7 +5,6 @@
       "type": "npm",
       "script": "compile",
       "problemMatcher": "$tsc",
-      "isBackground": true,
       "presentation": {
         "reveal": "never"
       },
