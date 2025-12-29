@@ -1,0 +1,111 @@
+{
+  "name": "rivsnap",
+  "displayName": "RivSnap",
+  "description": "Create beautiful code screenshots with one click - Copy to clipboard instantly!",
+  "version": "1.0.0",
+  "publisher": "Riveany",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "screenshot",
+    "code",
+    "snap",
+    "clipboard",
+    "image",
+    "share"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rivsnap.snap",
+        "title": "RivSnap: Create Code Screenshot"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "rivsnap.snap",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "rivsnap.snap",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RivSnap",
+      "properties": {
+        "rivsnap.backgroundColor": {
+          "type": "string",
+          "default": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          "description": "Background color or gradient for screenshots"
+        },
+        "rivsnap.showLineNumbers": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show line numbers in screenshots"
+        },
+        "rivsnap.padding": {
+          "type": "number",
+          "default": 0,
+          "description": "Padding around code (in pixels)"
+        },
+        "rivsnap.borderRadius": {
+          "type": "number",
+          "default": 8,
+          "description": "Border radius of code container (in pixels)"
+        },
+        "rivsnap.fontSize": {
+          "type": "number",
+          "default": 14,
+          "description": "Font size for code (in pixels)"
+        },
+        "rivsnap.fontFamily": {
+          "type": "string",
+          "default": "Fira Code, Consolas, Monaco, monospace",
+          "description": "Font family for code"
+        },
+        "rivsnap.showFileName": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show file name in screenshot"
+        },
+        "rivsnap.showControls": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show customize controls panel (useful for testing and customization)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "eslint": "^8.x",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "highlight.js": "^11.9.0"
+  }
+}
