@@ -1,10 +1,34 @@
+# Development files - ไฟล์สำหรับพัฒนา (ไม่ต้องใส่ใน package)
 .vscode/**
 .vscode-test/**
 src/**
 .gitignore
-.yarnrc
-vsc-extension-quickstart.md
-**/tsconfig.json
+.git/**
+
+# Build configuration - ไฟล์ config สำหรับ build
+tsconfig.json
 **/.eslintrc.json
 **/*.map
 **/*.ts
+
+# Dependencies - ไม่ต้องใส่ dependencies
+node_modules/**
+package-lock.json
+
+# Documentation - เก็บแค่ README.md หลัก
+README-EN.md
+README-TH.md
+PUBLISHING.md
+
+# Test files - ไฟล์ทดสอบ
+test/**
+
+# OS files - ไฟล์ระบบปฏิบัติการ
+.DS_Store
+Thumbs.db
+
+# Misc - อื่นๆ
+*.vsix
+.editorconfig
+.yarnrc
+vsc-extension-quickstart.md
