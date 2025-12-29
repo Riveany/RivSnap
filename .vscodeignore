@@ -4,6 +4,7 @@
 src/**
 .gitignore
 .git/**
+.gitattributes
 
 # Build configuration - ไฟล์ config สำหรับ build
 tsconfig.json
@@ -14,21 +15,49 @@ tsconfig.json
 # Dependencies - ไม่ต้องใส่ dependencies
 node_modules/**
 package-lock.json
+yarn.lock
 
-# Documentation - เก็บแค่ README.md หลัก
+# Documentation - เก็บแค่ README.md หลัก (ไม่เอา dev docs)
 README-EN.md
 README-TH.md
 PUBLISHING.md
+CLAUDE.MD
+CHANGELOG.md
+CONTRIBUTING.md
 
 # Test files - ไฟล์ทดสอบ
 test/**
+tests/**
+coverage/**
+*.test.js
+*.spec.js
 
 # OS files - ไฟล์ระบบปฏิบัติการ
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# IDE files
+.idea/**
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
 
 # Misc - อื่นๆ
 *.vsix
 .editorconfig
 .yarnrc
 vsc-extension-quickstart.md
+.eslintignore
+.prettierrc
+.prettierignore
+
+# Temporary files
+*.tmp
+*.temp
+.cache/**
