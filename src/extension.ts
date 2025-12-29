@@ -27,7 +27,43 @@ export function activate(context: vscode.ExtensionContext) {
             }
 
             // Get language ID for syntax highlighting
-            const languageId = editor.document.languageId;
+            let languageId = editor.document.languageId;
+
+            // Map VS Code language IDs to highlight.js language names
+            // For mixed-content files, we'll use auto-detection
+            const languageMap: { [key: string]: string } = {
+                'javascript': 'javascript',
+                'typescript': 'typescript',
+                'python': 'python',
+                'java': 'java',
+                'c': 'c',
+                'cpp': 'cpp',
+                'csharp': 'csharp',
+                'go': 'go',
+                'rust': 'rust',
+                'php': 'php-template', // Special marker for PHP with HTML
+                'html': 'html',
+                'css': 'css',
+                'scss': 'scss',
+                'json': 'json',
+                'xml': 'xml',
+                'yaml': 'yaml',
+                'markdown': 'markdown',
+                'sql': 'sql',
+                'shell': 'bash',
+                'bash': 'bash',
+                'powershell': 'powershell',
+                'ruby': 'ruby',
+                'swift': 'swift',
+                'kotlin': 'kotlin',
+                'dart': 'dart',
+                'vue': 'html', // Vue uses HTML-like syntax
+                'jsx': 'javascript',
+                'tsx': 'typescript'
+            };
+
+            // Apply language mapping
+            languageId = languageMap[languageId] || languageId;
             
             // Get file name
             const fileName = editor.document.fileName.split(/[\\/]/).pop() || 'untitled';

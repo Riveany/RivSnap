@@ -553,29 +553,68 @@ export class SnapWebviewPanel {
             attachEventListeners();
         }
 
+        function highlightCode(code, language) {
+            // For PHP templates (PHP + HTML), use auto-detection
+            if (language === 'php-template') {
+                try {
+                    return hljs.highlightAuto(code, ['php', 'html', 'javascript', 'css']).value;
+                } catch (e) {
+                    console.error('Auto-detection failed, falling back to php:', e);
+                    return hljs.highlight(code, { language: 'php' }).value;
+                }
+            }
+
+            // For HTML, also check for embedded scripts/styles
+            if (language === 'html') {
+                try {
+                    return hljs.highlightAuto(code, ['html', 'javascript', 'css', 'php']).value;
+                } catch (e) {
+                    return hljs.highlight(code, { language: 'html' }).value;
+                }
+            }
+
+            // For other languages, use specific language highlighting
+            try {
+                return hljs.highlight(code, { language: language }).value;
+            } catch (e) {
+                console.error(\`Failed to highlight with language '\${language}', using auto-detection:\`, e);
+                return hljs.highlightAuto(code).value;
+            }
+        }
+
         function updatePreview() {
             const codeBlock = document.getElementById('codeBlock');
             const showLineNumbers = document.getElementById('showLineNumbers').checked;
             const showFileName = document.getElementById('showFileName').checked;
-            
+
             // Update file name visibility
             const fileNameEl = document.getElementById('fileName');
             fileNameEl.textContent = showFileName ? codeData.fileName : '';
-            
+
             // Format code with line numbers
             if (showLineNumbers) {
                 const lines = codeData.code.split('\\n');
-                const lineNumbersHtml = lines.map((_, i) => 
+                const lineNumbersHtml = lines.map((_, i) =>
                     \`<span>\${codeData.startLine + i}</span>\`
                 ).join('');
-                
-                const highlightedCode = hljs.highlight(codeData.code, { language: codeData.language }).value;
+
+                const highlightedCode = highlightCode(codeData.code, codeData.language);
                 const codeLines = highlightedCode.split('\\n').map(line => line || '&nbsp;').join('\\n');
-                
+
                 codeBlock.innerHTML = \`<span class="line-numbers">\${lineNumbersHtml}</span><span class="code-lines">\${codeLines}</span>\`;
             } else {
                 codeBlock.textContent = codeData.code;
-                hljs.highlightElement(codeBlock);
+
+                // Set appropriate language class for highlighting
+                let langClass = codeData.language;
+                if (langClass === 'php-template') {
+                    // Remove language class to force auto-detection
+                    codeBlock.className = '';
+                    codeBlock.innerHTML = highlightCode(codeData.code, codeData.language);
+                } else {
+                    codeBlock.className = 'language-' + langClass;
+                    hljs.highlightElement(codeBlock);
+                }
             }
             
             // Update styles
@@ -614,26 +653,34 @@ export class SnapWebviewPanel {
                 toggleLineNumbers.addEventListener('click', function() {
                     this.classList.toggle('active');
                     const isActive = this.classList.contains('active');
-                    
+
                     // Update file name visibility
                     const fileNameEl = document.getElementById('fileName');
                     const codeBlock = document.getElementById('codeBlock');
-                    
+
                     if (isActive) {
                         // Show line numbers
                         const lines = codeData.code.split('\\n');
-                        const lineNumbersHtml = lines.map((_, i) => 
+                        const lineNumbersHtml = lines.map((_, i) =>
                             \`<span>\${codeData.startLine + i}</span>\`
                         ).join('');
-                        
-                        const highlightedCode = hljs.highlight(codeData.code, { language: codeData.language }).value;
+
+                        const highlightedCode = highlightCode(codeData.code, codeData.language);
                         const codeLines = highlightedCode.split('\\n').map(line => line || '&nbsp;').join('\\n');
-                        
+
                         codeBlock.innerHTML = \`<span class="line-numbers">\${lineNumbersHtml}</span><span class="code-lines">\${codeLines}</span>\`;
                     } else {
                         // Hide line numbers
                         codeBlock.textContent = codeData.code;
-                        hljs.highlightElement(codeBlock);
+
+                        // Handle mixed language highlighting
+                        if (codeData.language === 'php-template') {
+                            codeBlock.className = '';
+                            codeBlock.innerHTML = highlightCode(codeData.code, codeData.language);
+                        } else {
+                            codeBlock.className = 'language-' + codeData.language;
+                            hljs.highlightElement(codeBlock);
+                        }
                     }
                 });
             }
