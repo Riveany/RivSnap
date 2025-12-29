@@ -1,6 +1,29 @@
 # RivSnap
 
+[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/Riveany/rivsnap/releases)
+[![VS Code](https://img.shields.io/badge/VS%20Code-1.85.0+-007ACC.svg)](https://code.visualstudio.com/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 Create beautiful code screenshots with one click - Copy to clipboard instantly!
+
+## 📦 Installation
+
+### Option 1: VS Code Marketplace (Recommended)
+1. Open VS Code
+2. Press `Ctrl+Shift+X` (Extensions)
+3. Search for "RivSnap"
+4. Click **Install**
+
+### Option 2: Download VSIX
+Download the latest `.vsix` file from [GitHub Releases](https://github.com/Riveany/rivsnap/releases/latest) and install manually:
+
+```bash
+code --install-extension rivsnap-1.0.1.vsix
+```
+
+Or through VS Code UI:
+1. Extensions → `...` → **Install from VSIX...**
+2. Select the downloaded `.vsix` file
 
 ## Features
 
@@ -78,18 +101,39 @@ Peach: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)
 - Syntax highlighting requires internet connection (uses CDN)
 - First screenshot may take slightly longer to load libraries
 
-## Release Notes
+## 📝 Release Notes
+
+### 1.0.1 (Latest)
+
+**Bug Fixes:**
+- 🐛 Fixed PHP + HTML/JavaScript syntax highlighting
+- 🐛 Fixed script injection vulnerability
+- 🐛 Improved error handling with fallback mechanisms
+
+**New Features:**
+- ✨ Added horizontal scroll for long code lines
+- ✨ Custom scrollbar styling (dark theme)
+- ✨ Better support for mixed-language files (30+ languages)
+
+**Improvements:**
+- 🔧 Updated .gitignore and .vscodeignore
+- 🔧 Better code organization
+- 🔧 Reduced VSIX package size
+
+[Download v1.0.1 VSIX](https://github.com/Riveany/rivsnap/releases/download/v1.0.1/rivsnap-1.0.1.vsix)
 
 ### 1.0.0
 
 Initial release of RivSnap:
-- Instant code screenshot creation
-- Copy to clipboard as actual image
-- Save as PNG file
-- Beautiful gradient backgrounds
-- Syntax highlighting for all major languages
-- Customizable settings
-- Multiple access methods (keyboard, right-click, command palette)
+- 📸 Instant code screenshot creation
+- 📋 Copy to clipboard as actual image
+- 💾 Save as PNG file
+- 🎨 Beautiful gradient backgrounds
+- 🎯 Syntax highlighting for all major languages
+- ⚙️ Customizable settings
+- 🎮 Multiple access methods (keyboard, right-click, command palette)
+
+[Download v1.0.0 VSIX](https://github.com/Riveany/rivsnap/releases/download/v1.0.0/rivsnap-1.0.0.vsix)
 
 ## Credits
 
