@@ -399,12 +399,12 @@ export class SnapWebviewPanel {
 
         /* Show/hide controls based on setting */
         .controls {
-            display: ${codeData.showControls ? 'block' : 'none'};
+            display: ${codeData.showControls ? "block" : "none"};
         }
 
         /* Production mode toggle buttons - hide when controls are shown */
         .prod-toggles {
-            display: ${codeData.showControls ? 'none' : 'flex'};
+            display: ${codeData.showControls ? "none" : "flex"};
             gap: 8px;
             margin-bottom: 20px;
             justify-content: center;
@@ -434,17 +434,39 @@ export class SnapWebviewPanel {
             border-color: #667eea;
             color: white;
         }
+
+        /* Action buttons - always visible */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .action-buttons button {
+            flex: 1;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <!-- Production Mode Toggles -->
         <div class="prod-toggles">
-            <button class="toggle-btn ${codeData.showLineNumbers ? 'active' : ''}" id="toggleLineNumbers">
+            <button class="toggle-btn ${codeData.showLineNumbers ? "active" : ""}" id="toggleLineNumbers">
                 🔢 Line Numbers
             </button>
-            <button class="toggle-btn ${codeData.showFileName ? 'active' : ''}" id="toggleFileName">
+            <button class="toggle-btn ${codeData.showFileName ? "active" : ""}" id="toggleFileName">
                 📄 File Name
+            </button>
+        </div>
+
+        <!-- Action Buttons (Always visible) -->
+        <div class="action-buttons">
+            <button class="btn-primary w-100" onclick="copyToClipboard()">
+                📋 Copy to Clipboard
+            </button>
+            <button class="btn-secondary w-100" onclick="saveImage()">
+                💾 Save as PNG
             </button>
         </div>
 
@@ -477,26 +499,17 @@ export class SnapWebviewPanel {
             <div class="control-group">
                 <div class="control-item">
                     <label>
-                        <input type="checkbox" id="showLineNumbers" ${codeData.showLineNumbers ? 'checked' : ''}>
+                        <input type="checkbox" id="showLineNumbers" ${codeData.showLineNumbers ? "checked" : ""}>
                         Show Line Numbers
                     </label>
                 </div>
                 
                 <div class="control-item">
                     <label>
-                        <input type="checkbox" id="showFileName" ${codeData.showFileName ? 'checked' : ''}>
+                        <input type="checkbox" id="showFileName" ${codeData.showFileName ? "checked" : ""}>
                         Show File Name
                     </label>
                 </div>
-            </div>
-
-            <div class="button-group">
-                <button class="btn-primary" onclick="copyToClipboard()">
-                    📋 Copy to Clipboard
-                </button>
-                <button class="btn-secondary" onclick="saveImage()">
-                    💾 Save as PNG
-                </button>
             </div>
         </div>
 
@@ -507,7 +520,7 @@ export class SnapWebviewPanel {
                         <span class="dot red"></span>
                         <span class="dot yellow"></span>
                         <span class="dot green"></span>
-                        <span class="file-name" id="fileName">${codeData.showFileName ? codeData.fileName : ''}</span>
+                        <span class="file-name" id="fileName">${codeData.showFileName ? codeData.fileName : ""}</span>
                     </div>
                     <div class="code-content">
                         <pre><code id="codeBlock" class="language-${codeData.language}">${escapedCode}</code></pre>
